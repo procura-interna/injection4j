@@ -1,7 +1,7 @@
-package pt.procurainterna.injection4j.module;
+package pt.procurainterna.injection4j.core.module;
 
 import java.util.Optional;
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 public interface Module {
 

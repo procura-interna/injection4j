@@ -1,4 +1,4 @@
-package pt.procurainterna.injection4j.provider;
+package pt.procurainterna.injection4j.core.provider;
 
 public class NoStrategyFoundException extends RuntimeException {
 

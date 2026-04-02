@@ -1,9 +1,9 @@
-package pt.procurainterna.injection4j.module;
+package pt.procurainterna.injection4j.core.module;
 
 import java.util.Map;
 import java.util.Optional;
 
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 public class MapModule implements Module {
 

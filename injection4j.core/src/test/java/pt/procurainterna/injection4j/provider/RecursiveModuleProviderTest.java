@@ -5,8 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
-import pt.procurainterna.injection4j.module.Module;
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.module.Module;
+import pt.procurainterna.injection4j.core.provider.NoStrategyFoundException;
+import pt.procurainterna.injection4j.core.provider.RecursiveModuleProvider;
+import pt.procurainterna.injection4j.core.provider.UnresolvedDependencyException;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class RecursiveModuleProviderTest {
 

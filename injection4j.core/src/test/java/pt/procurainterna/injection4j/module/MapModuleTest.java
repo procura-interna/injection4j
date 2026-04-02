@@ -7,7 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.module.MapModule;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class MapModuleTest {
 

@@ -3,6 +3,9 @@ package pt.procurainterna.injection4j.provider;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
+import pt.procurainterna.injection4j.core.provider.ExtendedProvider;
+import pt.procurainterna.injection4j.core.provider.NoStrategyFoundException;
+import pt.procurainterna.injection4j.core.provider.Provider;
 
 class ExtendedProviderTest {
 

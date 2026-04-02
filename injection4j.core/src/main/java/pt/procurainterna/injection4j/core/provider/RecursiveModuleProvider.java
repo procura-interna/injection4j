@@ -1,9 +1,9 @@
-package pt.procurainterna.injection4j.provider;
+package pt.procurainterna.injection4j.core.provider;
 
 import java.util.Optional;
-import pt.procurainterna.injection4j.fetcher.Fetcher;
-import pt.procurainterna.injection4j.module.Module;
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.fetcher.Fetcher;
+import pt.procurainterna.injection4j.core.module.Module;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 public class RecursiveModuleProvider implements Provider {
 
@@ -18,6 +18,10 @@ public class RecursiveModuleProvider implements Provider {
     final Optional<Strategy<T>> searchResult = module.strategyFor(type);
 
     if (searchResult.isEmpty()) {
+      if (Provider.class.equals(type)) {
+        return (T) this;
+      }
+
       throw new NoStrategyFoundException(type);
     }
 

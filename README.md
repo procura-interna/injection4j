@@ -43,8 +43,8 @@ public class MyService {
 Use `MapModuleBuilder` to wire your dependencies explicitely:
 
 ```java
-import pt.procurainterna.injection4j.module.MapModuleBuilder;
-import pt.procurainterna.injection4j.module.Module;
+import pt.procurainterna.injection4j.core.module.MapModuleBuilder;
+import pt.procurainterna.injection4j.core.module.Module;
 
 Module module = new MapModuleBuilder()
     .addValue(MyRepository.class, new MyRepository()) // Singleton value
@@ -57,7 +57,7 @@ Module module = new MapModuleBuilder()
 Use `RecursiveModuleProvider` to resolve the graph:
 
 ```java
-import pt.procurainterna.injection4j.provider.RecursiveModuleProvider;
+import pt.procurainterna.injection4j.core.provider.RecursiveModuleProvider;
 
 RecursiveModuleProvider provider = new RecursiveModuleProvider(module);
 MyService service = provider.provide(MyService.class);

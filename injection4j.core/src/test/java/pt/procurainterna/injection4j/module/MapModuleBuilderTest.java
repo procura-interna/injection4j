@@ -8,16 +8,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-import pt.procurainterna.injection4j.fetcher.Fetcher;
-import pt.procurainterna.injection4j.invocation.FiveArgumentsInvocation;
-import pt.procurainterna.injection4j.invocation.FourArgumentsInvocation;
-import pt.procurainterna.injection4j.invocation.NoArgumentsInvocation;
-import pt.procurainterna.injection4j.invocation.OneArgumentInvocation;
-import pt.procurainterna.injection4j.invocation.SixArgumentsInvocation;
-import pt.procurainterna.injection4j.invocation.ThreeArgumentsInvocation;
-import pt.procurainterna.injection4j.invocation.TwoArgumentsInvocation;
-import pt.procurainterna.injection4j.invocation.VarargsInvocation;
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.fetcher.Fetcher;
+import pt.procurainterna.injection4j.core.invocation.FiveArgumentsInvocation;
+import pt.procurainterna.injection4j.core.invocation.FourArgumentsInvocation;
+import pt.procurainterna.injection4j.core.invocation.NoArgumentsInvocation;
+import pt.procurainterna.injection4j.core.invocation.OneArgumentInvocation;
+import pt.procurainterna.injection4j.core.invocation.SixArgumentsInvocation;
+import pt.procurainterna.injection4j.core.invocation.ThreeArgumentsInvocation;
+import pt.procurainterna.injection4j.core.invocation.TwoArgumentsInvocation;
+import pt.procurainterna.injection4j.core.invocation.VarargsInvocation;
+import pt.procurainterna.injection4j.core.module.MapModuleBuilder;
+import pt.procurainterna.injection4j.core.module.Module;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class MapModuleBuilderTest {
 
@@ -26,7 +28,7 @@ class MapModuleBuilderTest {
     final MapModuleBuilder builder = new MapModuleBuilder();
     builder.addValue(String.class, "test");
     
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Optional<Strategy<String>> result = module.strategyFor(String.class);
     
     assertTrue(result.isPresent());
@@ -40,7 +42,7 @@ class MapModuleBuilderTest {
     
     builder.addStrategy(String.class, strategy);
     
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     assertEquals(strategy, module.strategyFor(String.class).get());
   }
 
@@ -51,7 +53,7 @@ class MapModuleBuilderTest {
     
     builder.addSupplier(String.class, supplier);
     
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     assertEquals("supplier", module.strategyFor(String.class).get().execute(null));
   }
 
@@ -62,7 +64,7 @@ class MapModuleBuilderTest {
     
     builder.addInvocation(String.class, invocation);
     
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     assertEquals("invocation", module.strategyFor(String.class).get().execute(null));
   }
 
@@ -73,7 +75,7 @@ class MapModuleBuilderTest {
 
     builder.addInvocation(String.class, invocation, Integer.class);
 
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(Integer.class, 123));
 
     assertEquals("param: 123", module.strategyFor(String.class).get().execute(fetcher));
@@ -86,7 +88,7 @@ class MapModuleBuilderTest {
 
     builder.addInvocation(String.class, invocation, Integer.class, Double.class);
 
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(
       Integer.class, 1,
       Double.class, 2.0
@@ -102,7 +104,7 @@ class MapModuleBuilderTest {
 
     builder.addInvocation(String.class, invocation, Integer.class, Double.class, String.class);
 
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(
       Integer.class, 1,
       Double.class, 2.0,
@@ -119,7 +121,7 @@ class MapModuleBuilderTest {
 
     builder.addInvocation(String.class, invocation, Integer.class, Double.class, String.class, Boolean.class);
 
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(
       Integer.class, 1,
       Double.class, 2.0,
@@ -137,7 +139,7 @@ class MapModuleBuilderTest {
 
     builder.addInvocation(String.class, invocation, Integer.class, Double.class, String.class, Boolean.class, Byte.class);
 
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(
       Integer.class, 1,
       Double.class, 2.0,
@@ -156,7 +158,7 @@ class MapModuleBuilderTest {
 
     builder.addInvocation(String.class, invocation, Integer.class, Double.class, String.class, Boolean.class, Byte.class, Short.class);
 
-    final Module module = builder.build();
+    final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(
       Integer.class, 1,
       Double.class, 2.0,

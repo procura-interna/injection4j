@@ -6,7 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.core.module.ExtendedModule;
+import pt.procurainterna.injection4j.core.module.Module;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class ExtendedModuleTest {
 
@@ -15,14 +17,16 @@ class ExtendedModuleTest {
     final Strategy<String> baseStrategy = fetcher -> "base";
     final Strategy<String> extensionStrategy = fetcher -> "extension";
 
-    final Module base = new Module() {
+    final pt.procurainterna.injection4j.core.module.Module
+        base = new pt.procurainterna.injection4j.core.module.Module() {
       @Override
       public <T> Optional<Strategy<T>> strategyFor(Class<T> type) {
          return Optional.of((Strategy<T>) baseStrategy);
       }
     };
     
-    final Module extension = new Module() {
+    final pt.procurainterna.injection4j.core.module.Module
+        extension = new pt.procurainterna.injection4j.core.module.Module() {
       @Override
       public <T> Optional<Strategy<T>> strategyFor(Class<T> type) {
          return Optional.of((Strategy<T>) extensionStrategy);
@@ -41,13 +45,15 @@ class ExtendedModuleTest {
   void testStrategyFor_FallsBackToBase_WhenExtensionMisses() {
     final Strategy<String> baseStrategy = fetcher -> "base";
 
-    final Module base = new Module() {
+    final pt.procurainterna.injection4j.core.module.Module
+        base = new pt.procurainterna.injection4j.core.module.Module() {
       @Override
       public <T> Optional<Strategy<T>> strategyFor(Class<T> type) {
          return Optional.of((Strategy<T>) baseStrategy);
       }
     };
-    final Module extension = new Module() {
+    final pt.procurainterna.injection4j.core.module.Module
+        extension = new pt.procurainterna.injection4j.core.module.Module() {
       @Override
       public <T> Optional<Strategy<T>> strategyFor(Class<T> type) {
          return Optional.empty();
@@ -64,13 +70,14 @@ class ExtendedModuleTest {
 
   @Test
   void testStrategyFor_ReturnsEmpty_WhenBothMiss() {
-    final Module base = new Module() {
+    final pt.procurainterna.injection4j.core.module.Module
+        base = new pt.procurainterna.injection4j.core.module.Module() {
       @Override
       public <T> Optional<Strategy<T>> strategyFor(Class<T> type) {
          return Optional.empty();
       }
     };
-    final Module extension = new Module() {
+    final pt.procurainterna.injection4j.core.module.Module extension = new Module() {
       @Override
       public <T> Optional<Strategy<T>> strategyFor(Class<T> type) {
          return Optional.empty();
