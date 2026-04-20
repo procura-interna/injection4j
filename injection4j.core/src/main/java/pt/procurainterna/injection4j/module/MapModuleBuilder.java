@@ -12,25 +12,35 @@ import pt.procurainterna.injection4j.invocation.SixArgumentsInvocation;
 import pt.procurainterna.injection4j.invocation.ThreeArgumentsInvocation;
 import pt.procurainterna.injection4j.invocation.TwoArgumentsInvocation;
 import pt.procurainterna.injection4j.invocation.VarargsInvocation;
+import pt.procurainterna.injection4j.binding.Binding;
 import pt.procurainterna.injection4j.strategy.Strategy;
 
 public class MapModuleBuilder implements ModuleBuilder {
 
-  private final Map<Class<?>, Strategy<?>> map = new HashMap<>();
+  private final Map<Class<?>, Binding<?>> map = new HashMap<>();
 
   @Override
   public Module build() {
     return new MapModule(new HashMap<>(map));
   }
 
-  private <T> ModuleBuilder addToMap(final Class<T> type, final Strategy<? extends T> strategy) {
-    map.put(type, strategy);
+  @Override
+  public <T> ModuleBuilder addBinding(final Binding<T> binding) {
+    return addToMap(binding.type, binding);
+  }
+
+  private <T> ModuleBuilder addToMap(final Class<T> type, final Binding<? extends T> binding) {
+    map.put(type, binding);
     return this;
   }
 
   @Override
   public <T> ModuleBuilder addStrategy(final Class<T> type, final Strategy<? extends T> strategy) {
     return addToMap(type, strategy);
+  }
+
+  public <T> ModuleBuilder addToMap(final Class<T> type, final Strategy<? extends T> strategy) {
+    return addToMap(type, new Binding<>(type, strategy));
   }
 
   @Override

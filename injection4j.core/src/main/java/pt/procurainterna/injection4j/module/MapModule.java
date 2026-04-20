@@ -1,23 +1,26 @@
 package pt.procurainterna.injection4j.module;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
-import java.util.Optional;
-
-import pt.procurainterna.injection4j.strategy.Strategy;
+import pt.procurainterna.injection4j.binding.Binding;
 
 public class MapModule implements Module {
 
-  private final Map<? super Class<?>, ? extends Strategy<?>> map;
+  private final Map<? super Class<?>, Binding<?>> map;
 
-  public MapModule(final Map<? super Class<?>, ? extends Strategy<?>> map) {
+  public MapModule(final Map<? super Class<?>, Binding<?>> map) {
     this.map = map;
   }
 
   @Override
-  public <T> Optional<Strategy<T>> strategyFor(final Class<T> type) {
-    final Strategy<T> strategy = (Strategy<T>) map.get(type);
+  public Map<Class<?>, Binding<?>> asMap() {
+    return (Map<Class<?>, Binding<?>>) map;
+  }
 
-    return Optional.ofNullable(strategy);
+  @Override
+  public List<Binding<?>> asList() {
+    return new ArrayList<>(map.values());
   }
 
 }

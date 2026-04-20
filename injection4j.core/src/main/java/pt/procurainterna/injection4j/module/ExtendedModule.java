@@ -1,7 +1,10 @@
 package pt.procurainterna.injection4j.module;
 
-import java.util.Optional;
-import pt.procurainterna.injection4j.strategy.Strategy;
+import java.util.List;
+import java.util.Map;
+import pt.procurainterna.injection4j.ExtendedList;
+import pt.procurainterna.injection4j.ExtendedMap;
+import pt.procurainterna.injection4j.binding.Binding;
 
 public class ExtendedModule implements Module {
 
@@ -14,22 +17,13 @@ public class ExtendedModule implements Module {
   }
 
   @Override
-  public <T> Optional<Strategy<T>> strategyFor(final Class<T> type) {
-    final Optional<Strategy<T>> strategyFromExtension = strategyFromExtension(type);
-
-    if (strategyFromExtension.isPresent()) {
-      return strategyFromExtension;
-    }
-
-    return strategyFromBase(type);
+  public Map<Class<?>, Binding<?>> asMap() {
+    return new ExtendedMap<>(module.asMap(), extension.asMap());
   }
 
-  private <T> Optional<Strategy<T>> strategyFromExtension(final Class<T> type) {
-    return extension.strategyFor(type);
-  }
-
-  private <T> Optional<Strategy<T>> strategyFromBase(final Class<T> type) {
-    return module.strategyFor(type);
+  @Override
+  public List<Binding<?>> asList() {
+    return new ExtendedList<>(module.asList(), extension.asList());
   }
 
 }

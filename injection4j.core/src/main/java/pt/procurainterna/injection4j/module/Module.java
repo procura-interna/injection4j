@@ -1,10 +1,13 @@
 package pt.procurainterna.injection4j.module;
 
-import java.util.Optional;
-import pt.procurainterna.injection4j.strategy.Strategy;
+import java.util.Map;
+import java.util.List;
+import pt.procurainterna.injection4j.binding.Binding;
 
 public interface Module {
 
-  <T> Optional<Strategy<T>> strategyFor(Class<T> type);
+  Map<Class<?>, Binding<?>> asMap();
+
+  List<Binding<?>> asList();
 
 }

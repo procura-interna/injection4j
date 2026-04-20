@@ -9,11 +9,14 @@ import pt.procurainterna.injection4j.invocation.SixArgumentsInvocation;
 import pt.procurainterna.injection4j.invocation.ThreeArgumentsInvocation;
 import pt.procurainterna.injection4j.invocation.TwoArgumentsInvocation;
 import pt.procurainterna.injection4j.invocation.VarargsInvocation;
+import pt.procurainterna.injection4j.binding.Binding;
 import pt.procurainterna.injection4j.strategy.Strategy;
 
 public interface ModuleBuilder {
 
   Module build();
+
+  <T> ModuleBuilder addBinding(Binding<T> binding);
 
   <T> ModuleBuilder addStrategy(Class<T> type, Strategy<? extends T> strategy);
 
