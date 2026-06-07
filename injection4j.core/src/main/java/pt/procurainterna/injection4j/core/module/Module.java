@@ -1,10 +1,11 @@
 package pt.procurainterna.injection4j.core.module;
 
 import java.util.Optional;
-import pt.procurainterna.injection4j.core.strategy.Strategy;
+
+import pt.procurainterna.injection4j.core.binding.Binding;
 
 public interface Module {
 
-  <T> Optional<Strategy<T>> strategyFor(Class<T> type);
+  <T> Optional<Binding<T>> bindingFor(Class<T> type);
 
 }

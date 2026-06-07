@@ -50,6 +50,7 @@ public class MapModuleBuilder implements ModuleBuilder {
     final Strategy<T> strategy = provider -> supplier.get();
     return addToMap(type, strategy);
   }
+
   @Override
   public <T> ModuleBuilder addLazySingletonSupplier(final Class<T> type,
       final Supplier<? extends T> supplier) {
@@ -166,6 +167,23 @@ public class MapModuleBuilder implements ModuleBuilder {
   }
 
   @Override
+  public <T, A, B, C, D> ModuleBuilder addLazySingletonInvocation(final Class<T> type,
+      final FourArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D> invocation,
+      final Class<A> firstArgument, final Class<B> secondArgument, final Class<C> thirdArgument,
+      final Class<D> fourthArgument) {
+    final Strategy<T> strategy = new LazySingletonStrategy<>(provider -> {
+      final A firstValue = provider.fetch(firstArgument);
+      final B secondValue = provider.fetch(secondArgument);
+      final C thirdValue = provider.fetch(thirdArgument);
+      final D fourthValue = provider.fetch(fourthArgument);
+
+      return invocation.invoke(firstValue, secondValue, thirdValue, fourthValue);
+    });
+
+    return addToMap(type, strategy);
+  }
+
+  @Override
   public <T, A, B, C, D, E> ModuleBuilder addInvocation(final Class<T> type,
       final FiveArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E> invocation,
       final Class<A> firstArgument, final Class<B> secondArgument, final Class<C> thirdArgument,
@@ -179,6 +197,24 @@ public class MapModuleBuilder implements ModuleBuilder {
 
       return invocation.invoke(firstValue, secondValue, thirdValue, fourthValue, fifthValue);
     };
+
+    return addToMap(type, strategy);
+  }
+
+  @Override
+  public <T, A, B, C, D, E> ModuleBuilder addLazySingletonInvocation(final Class<T> type,
+      final FiveArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E> invocation,
+      final Class<A> firstArgument, final Class<B> secondArgument, final Class<C> thirdArgument,
+      final Class<D> fourthArgument, final Class<E> fifthArgument) {
+    final Strategy<T> strategy = new LazySingletonStrategy<>(provider -> {
+      final A firstValue = provider.fetch(firstArgument);
+      final B secondValue = provider.fetch(secondArgument);
+      final C thirdValue = provider.fetch(thirdArgument);
+      final D fourthValue = provider.fetch(fourthArgument);
+      final E fifthValue = provider.fetch(fifthArgument);
+
+      return invocation.invoke(firstValue, secondValue, thirdValue, fourthValue, fifthValue);
+    });
 
     return addToMap(type, strategy);
   }
@@ -199,6 +235,26 @@ public class MapModuleBuilder implements ModuleBuilder {
       return invocation.invoke(firstValue, secondValue, thirdValue, fourthValue, fifthValue,
           sixthValue);
     };
+
+    return addToMap(type, strategy);
+  }
+
+  @Override
+  public <T, A, B, C, D, E, F> ModuleBuilder addLazySingletonInvocation(final Class<T> type,
+      final SixArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E, ? super F> invocation,
+      final Class<A> firstArgument, final Class<B> secondArgument, final Class<C> thirdArgument,
+      final Class<D> fourthArgument, final Class<E> fifthArgument, final Class<F> sixthArgument) {
+    final Strategy<T> strategy = new LazySingletonStrategy<>(provider -> {
+      final A firstValue = provider.fetch(firstArgument);
+      final B secondValue = provider.fetch(secondArgument);
+      final C thirdValue = provider.fetch(thirdArgument);
+      final D fourthValue = provider.fetch(fourthArgument);
+      final E fifthValue = provider.fetch(fifthArgument);
+      final F sixthValue = provider.fetch(sixthArgument);
+
+      return invocation.invoke(firstValue, secondValue, thirdValue, fourthValue, fifthValue,
+          sixthValue);
+    });
 
     return addToMap(type, strategy);
   }

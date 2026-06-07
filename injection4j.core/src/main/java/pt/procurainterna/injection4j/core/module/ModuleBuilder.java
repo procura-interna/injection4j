@@ -54,12 +54,27 @@ public interface ModuleBuilder {
       Class<A> firstArgument, Class<B> secondArgument, Class<C> thirdArgument,
       Class<D> fourthArgument);
 
+  <T, A, B, C, D> ModuleBuilder addLazySingletonInvocation(Class<T> type,
+      FourArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D> invocation,
+      Class<A> firstArgument, Class<B> secondArgument, Class<C> thirdArgument,
+      Class<D> fourthArgument);
+
   <T, A, B, C, D, E> ModuleBuilder addInvocation(Class<T> type,
       FiveArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E> invocation,
       Class<A> firstArgument, Class<B> secondArgument, Class<C> thirdArgument,
       Class<D> fourthArgument, Class<E> fifthArgument);
 
+  <T, A, B, C, D, E> ModuleBuilder addLazySingletonInvocation(Class<T> type,
+      FiveArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E> invocation,
+      Class<A> firstArgument, Class<B> secondArgument, Class<C> thirdArgument,
+      Class<D> fourthArgument, Class<E> fifthArgument);
+
   <T, A, B, C, D, E, F> ModuleBuilder addInvocation(Class<T> type,
+      SixArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E, ? super F> invocation,
+      Class<A> firstArgument, Class<B> secondArgument, Class<C> thirdArgument,
+      Class<D> fourthArgument, Class<E> fifthArgument, Class<F> sixthArgument);
+
+  <T, A, B, C, D, E, F> ModuleBuilder addLazySingletonInvocation(Class<T> type,
       SixArgumentsInvocation<? extends T, ? super A, ? super B, ? super C, ? super D, ? super E, ? super F> invocation,
       Class<A> firstArgument, Class<B> secondArgument, Class<C> thirdArgument,
       Class<D> fourthArgument, Class<E> fifthArgument, Class<F> sixthArgument);
