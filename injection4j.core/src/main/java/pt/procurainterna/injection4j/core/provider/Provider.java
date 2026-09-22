@@ -4,8 +4,6 @@ public interface Provider {
 
   <T> T provide(Class<T> type);
 
-  <T> T provide(Class<T> type, Provider dependencySource);
-
   /**
    * Returns a provider that prefers {@code extension}, falling back to this provider.
    */

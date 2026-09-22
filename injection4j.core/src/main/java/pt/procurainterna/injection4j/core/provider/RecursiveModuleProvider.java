@@ -7,11 +7,11 @@ import pt.procurainterna.injection4j.core.fetcher.Fetcher;
 import pt.procurainterna.injection4j.core.module.Module;
 import pt.procurainterna.injection4j.core.strategy.Strategy;
 
-public class RecursiveModuleProvider implements Provider {
+class RecursiveModuleProvider implements ContextualProvider {
 
   private final Module module;
 
-  public RecursiveModuleProvider(final Module module) {
+  RecursiveModuleProvider(final Module module) {
     this.module = module;
   }
 
@@ -21,10 +21,9 @@ public class RecursiveModuleProvider implements Provider {
   }
 
   /**
-   * Resolves {@code type} using this provider's module, but routes all dependency lookups through
-   * {@code dependencySource}. This allows an outer composite provider (e.g. via
-   * {@link Providers#extend(Provider, Provider)}) to supply a wider view of available bindings
-   * without exposing that concern on the {@link Provider} interface.
+   * Resolves {@code type} using this provider's module, but routes dependency lookups through
+   * {@code dependencySource} so an outer composite (via {@link Providers#extend}) can supply a
+   * wider binding view without exposing that on {@link Provider}.
    */
   @Override
   public <T> T provide(final Class<T> type, final Provider dependencySource) {

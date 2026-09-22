@@ -3,30 +3,26 @@ package pt.procurainterna.injection4j.provider;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import pt.procurainterna.injection4j.core.binding.Binding;
+import pt.procurainterna.injection4j.core.module.Module;
 import pt.procurainterna.injection4j.core.provider.NoStrategyFoundException;
 import pt.procurainterna.injection4j.core.provider.Provider;
 import pt.procurainterna.injection4j.core.provider.Providers;
+import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class ExtendedProviderTest {
 
   @Test
   void extend_prefersExtension() {
-    final Provider base = constant("base");
-    final Provider extension = constant("extension");
-
-    final Provider provider = Providers.extend(base, extension);
-
+    final Provider provider = Providers.extend(constant("base"), constant("extension"));
     assertEquals("extension", provider.provide(String.class));
   }
 
   @Test
   void extend_fallsBackToBase_whenExtensionMisses() {
-    final Provider base = constant("base");
-    final Provider extension = missing();
-
-    final Provider provider = Providers.extend(base, extension);
-
+    final Provider provider = Providers.extend(constant("base"), missing());
     assertEquals("base", provider.provide(String.class));
   }
 
@@ -43,55 +39,24 @@ class ExtendedProviderTest {
   }
 
   @Test
-  void extend_twoArg_wrapsDependencySource() {
-    final Provider extension = new Provider() {
-      @Override
-      public <T> T provide(final Class<T> type) {
-        return provide(type, this);
-      }
+  void extend_dependenciesSeeComposite() {
+    // Extension owns String (needs Integer); base owns Integer. Single-arg provide must still
+    // resolve Integer through the composite (package-private contextual SPI).
+    final Module base = binding(Integer.class, fetcher -> 7);
+    final Module extension =
+        binding(String.class, fetcher -> "x-" + fetcher.fetch(Integer.class));
 
-      @Override
-      @SuppressWarnings("unchecked")
-      public <T> T provide(final Class<T> type, final Provider dependencySource) {
-        if (String.class.equals(type)) {
-          return (T) ("x-" + dependencySource.provide(Integer.class));
-        }
-        throw new NoStrategyFoundException(type);
-      }
-    };
-    final Provider outerDeps = new Provider() {
-      @Override
-      @SuppressWarnings("unchecked")
-      public <T> T provide(final Class<T> type) {
-        if (Integer.class.equals(type)) {
-          return (T) Integer.valueOf(7);
-        }
-        throw new NoStrategyFoundException(type);
-      }
+    final Provider provider = Providers.extend(Providers.from(base), Providers.from(extension));
 
-      @Override
-      public <T> T provide(final Class<T> type, final Provider dependencySource) {
-        return provide(type);
-      }
-    };
-
-    final Provider provider = Providers.extend(missing(), extension);
-    assertEquals("x-7", provider.provide(String.class, outerDeps));
+    assertEquals("x-7", provider.provide(String.class));
   }
 
   private static Provider constant(final String value) {
     return new Provider() {
       @Override
-      @SuppressWarnings("unchecked")
       public <T> T provide(final Class<T> type) {
-        return provide(type, this);
-      }
-
-      @Override
-      @SuppressWarnings("unchecked")
-      public <T> T provide(final Class<T> type, final Provider dependencySource) {
         if (String.class.equals(type)) {
-          return (T) value;
+          return type.cast(value);
         }
         throw new NoStrategyFoundException(type);
       }
@@ -104,10 +69,18 @@ class ExtendedProviderTest {
       public <T> T provide(final Class<T> type) {
         throw new NoStrategyFoundException(type);
       }
+    };
+  }
 
+  private static <T> Module binding(final Class<T> type, final Strategy<T> strategy) {
+    return new Module() {
       @Override
-      public <T> T provide(final Class<T> type, final Provider dependencySource) {
-        throw new NoStrategyFoundException(type);
+      @SuppressWarnings("unchecked")
+      public <U> Optional<Binding<U>> bindingFor(final Class<U> requested) {
+        if (requested.equals(type)) {
+          return Optional.of((Binding<U>) new Binding<>(type, strategy));
+        }
+        return Optional.empty();
       }
     };
   }

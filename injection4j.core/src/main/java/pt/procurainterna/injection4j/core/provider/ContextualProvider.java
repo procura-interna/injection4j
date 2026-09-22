@@ -1,11 +1,8 @@
 package pt.procurainterna.injection4j.core.provider;
 
 /**
- * A {@link Provider} that can resolve a type while routing its dependency lookups
- * through an explicit dependency source. This allows a composite provider (e.g.
- * {@link ExtendedProvider}) to pass itself as the dependency source so that all
- * dependencies — regardless of which side owns the root type — are resolved through
- * the full combined view.
+ * Package-private SPI for composite resolution: resolve {@code type} while routing dependency
+ * lookups through {@code dependencySource}. Not part of the public {@link Provider} API.
  */
 interface ContextualProvider extends Provider {
 
