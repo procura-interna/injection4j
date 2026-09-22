@@ -2,19 +2,22 @@ package pt.procurainterna.injection4j.core.module;
 
 import java.util.List;
 import java.util.Map;
-import pt.procurainterna.injection4j.core.strategy.Strategy;
+
+import pt.procurainterna.injection4j.core.binding.Binding;
 
 public final class Modules {
 
-  public static Module fromMap(Map<? super Class<?>, ? extends Strategy<?>> map) {
+  private Modules() {}
+
+  public static Module fromMap(final Map<? super Class<?>, ? extends Binding<?>> map) {
     return new MapModule(map);
   }
 
-  public static Module extend(Module baseModule, Module extension) {
+  public static Module extend(final Module baseModule, final Module extension) {
     return new ExtendedModule(baseModule, extension);
   }
 
-  public static Module fromList(List<Module> moduleList) {
+  public static Module fromList(final List<Module> moduleList) {
     return new ModulesListModule(moduleList);
   }
 

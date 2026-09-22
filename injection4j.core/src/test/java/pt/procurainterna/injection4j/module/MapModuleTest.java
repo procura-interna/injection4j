@@ -1,35 +1,35 @@
 package pt.procurainterna.injection4j.module;
 
-import java.util.HashMap;
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+import pt.procurainterna.injection4j.core.binding.Binding;
 import pt.procurainterna.injection4j.core.module.MapModule;
 import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class MapModuleTest {
 
   @Test
-  void testStrategyFor_ReturnsEmpty_WhenMapIsEmpty() {
+  void bindingFor_empty_whenMapEmpty() {
     final MapModule module = new MapModule(new HashMap<>());
-    final Optional<Strategy<String>> result = module.strategyFor(String.class);
-
-    assertTrue(result.isEmpty());
+    assertTrue(module.bindingFor(String.class).isEmpty());
   }
 
   @Test
-  void testStrategyFor_ReturnsStrategy_WhenMapContainsKey() {
-    final HashMap<Class<?>, Strategy<?>> map = new HashMap<>();
+  void bindingFor_returnsBinding_whenKeyPresent() {
+    final HashMap<Class<?>, Binding<?>> map = new HashMap<>();
     final Strategy<String> strategy = fetcher -> "test";
-    map.put(String.class, strategy);
+    final Binding<String> binding = new Binding<>(String.class, strategy);
+    map.put(String.class, binding);
 
     final MapModule module = new MapModule(map);
-    final Optional<Strategy<String>> result = module.strategyFor(String.class);
+    final Optional<Binding<String>> result = module.bindingFor(String.class);
 
     assertTrue(result.isPresent());
-    assertEquals(strategy, result.get());
+    assertEquals(binding, result.get());
+    assertEquals(strategy, result.get().strategy);
   }
 }

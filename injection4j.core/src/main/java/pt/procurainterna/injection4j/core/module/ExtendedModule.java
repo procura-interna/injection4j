@@ -1,7 +1,8 @@
 package pt.procurainterna.injection4j.core.module;
 
 import java.util.Optional;
-import pt.procurainterna.injection4j.core.strategy.Strategy;
+
+import pt.procurainterna.injection4j.core.binding.Binding;
 
 public class ExtendedModule implements Module {
 
@@ -14,22 +15,12 @@ public class ExtendedModule implements Module {
   }
 
   @Override
-  public <T> Optional<Strategy<T>> strategyFor(final Class<T> type) {
-    final Optional<Strategy<T>> strategyFromExtension = strategyFromExtension(type);
-
-    if (strategyFromExtension.isPresent()) {
-      return strategyFromExtension;
+  public <T> Optional<Binding<T>> bindingFor(final Class<T> type) {
+    final Optional<Binding<T>> fromExtension = extension.bindingFor(type);
+    if (fromExtension.isPresent()) {
+      return fromExtension;
     }
-
-    return strategyFromBase(type);
-  }
-
-  private <T> Optional<Strategy<T>> strategyFromExtension(final Class<T> type) {
-    return extension.strategyFor(type);
-  }
-
-  private <T> Optional<Strategy<T>> strategyFromBase(final Class<T> type) {
-    return module.strategyFor(type);
+    return module.bindingFor(type);
   }
 
 }

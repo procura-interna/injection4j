@@ -19,6 +19,7 @@ import pt.procurainterna.injection4j.core.invocation.TwoArgumentsInvocation;
 import pt.procurainterna.injection4j.core.invocation.VarargsInvocation;
 import pt.procurainterna.injection4j.core.module.MapModuleBuilder;
 import pt.procurainterna.injection4j.core.module.Module;
+import pt.procurainterna.injection4j.core.binding.Binding;
 import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 class MapModuleBuilderTest {
@@ -29,10 +30,10 @@ class MapModuleBuilderTest {
     builder.addValue(String.class, "test");
     
     final pt.procurainterna.injection4j.core.module.Module module = builder.build();
-    final Optional<Strategy<String>> result = module.strategyFor(String.class);
+    final Optional<Binding<String>> result = module.bindingFor(String.class);
     
     assertTrue(result.isPresent());
-    assertEquals("test", result.get().execute(null));
+    assertEquals("test", result.get().strategy.execute(null));
   }
 
   @Test
@@ -43,7 +44,7 @@ class MapModuleBuilderTest {
     builder.addStrategy(String.class, strategy);
     
     final pt.procurainterna.injection4j.core.module.Module module = builder.build();
-    assertEquals(strategy, module.strategyFor(String.class).get());
+    assertEquals(strategy, module.bindingFor(String.class).get().strategy);
   }
 
   @Test
@@ -54,7 +55,7 @@ class MapModuleBuilderTest {
     builder.addSupplier(String.class, supplier);
     
     final pt.procurainterna.injection4j.core.module.Module module = builder.build();
-    assertEquals("supplier", module.strategyFor(String.class).get().execute(null));
+    assertEquals("supplier", module.bindingFor(String.class).get().strategy.execute(null));
   }
 
   @Test
@@ -65,7 +66,7 @@ class MapModuleBuilderTest {
     builder.addInvocation(String.class, invocation);
     
     final pt.procurainterna.injection4j.core.module.Module module = builder.build();
-    assertEquals("invocation", module.strategyFor(String.class).get().execute(null));
+    assertEquals("invocation", module.bindingFor(String.class).get().strategy.execute(null));
   }
 
   @Test
@@ -78,7 +79,7 @@ class MapModuleBuilderTest {
     final pt.procurainterna.injection4j.core.module.Module module = builder.build();
     final Fetcher fetcher = new StubFetcher(Map.of(Integer.class, 123));
 
-    assertEquals("param: 123", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("param: 123", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   @Test
@@ -94,7 +95,7 @@ class MapModuleBuilderTest {
       Double.class, 2.0
     ));
 
-    assertEquals("params: 1, 2.0", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("params: 1, 2.0", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   @Test
@@ -111,7 +112,7 @@ class MapModuleBuilderTest {
       String.class, "3"
     ));
 
-    assertEquals("params: 1, 2.0, 3", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("params: 1, 2.0, 3", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   @Test
@@ -129,7 +130,7 @@ class MapModuleBuilderTest {
       Boolean.class, true
     ));
 
-    assertEquals("params: 1, 2.0, 3, true", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("params: 1, 2.0, 3, true", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   @Test
@@ -148,7 +149,7 @@ class MapModuleBuilderTest {
       Byte.class, (byte) 4
     ));
 
-    assertEquals("params: 1, 2.0, 3, true, 4", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("params: 1, 2.0, 3, true, 4", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   @Test
@@ -168,7 +169,7 @@ class MapModuleBuilderTest {
       Short.class, (short) 5
     ));
 
-    assertEquals("params: 1, 2.0, 3, true, 4, 5", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("params: 1, 2.0, 3, true, 4, 5", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   @Test
@@ -191,7 +192,7 @@ class MapModuleBuilderTest {
     // This is fine for this test as we just want to verify arguments are passed.
     final Fetcher fetcher = new StubFetcher(Map.of(Integer.class, 10));
 
-    assertEquals("sum: 30", module.strategyFor(String.class).get().execute(fetcher));
+    assertEquals("sum: 30", module.bindingFor(String.class).get().strategy.execute(fetcher));
   }
 
   private static class StubFetcher implements Fetcher {

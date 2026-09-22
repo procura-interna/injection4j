@@ -12,11 +12,12 @@ import pt.procurainterna.injection4j.core.invocation.SixArgumentsInvocation;
 import pt.procurainterna.injection4j.core.invocation.ThreeArgumentsInvocation;
 import pt.procurainterna.injection4j.core.invocation.TwoArgumentsInvocation;
 import pt.procurainterna.injection4j.core.invocation.VarargsInvocation;
+import pt.procurainterna.injection4j.core.binding.Binding;
 import pt.procurainterna.injection4j.core.strategy.Strategy;
 
 public class MapModuleBuilder implements ModuleBuilder {
 
-  private final Map<Class<?>, Strategy<?>> map = new HashMap<>();
+  private final Map<Class<?>, Binding<?>> map = new HashMap<>();
 
   @Override
   public Module build() {
@@ -24,7 +25,7 @@ public class MapModuleBuilder implements ModuleBuilder {
   }
 
   private <T> ModuleBuilder addToMap(final Class<T> type, final Strategy<? extends T> strategy) {
-    map.put(type, strategy);
+    map.put(type, new Binding<>(type, strategy));
     return this;
   }
 

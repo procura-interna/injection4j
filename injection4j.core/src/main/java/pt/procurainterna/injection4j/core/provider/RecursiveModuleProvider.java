@@ -2,6 +2,7 @@ package pt.procurainterna.injection4j.core.provider;
 
 import java.util.Optional;
 
+import pt.procurainterna.injection4j.core.binding.Binding;
 import pt.procurainterna.injection4j.core.fetcher.Fetcher;
 import pt.procurainterna.injection4j.core.module.Module;
 import pt.procurainterna.injection4j.core.strategy.Strategy;
@@ -21,13 +22,13 @@ public class RecursiveModuleProvider implements Provider {
 
   /**
    * Resolves {@code type} using this provider's module, but routes all dependency lookups through
-   * {@code dependencySource}. This allows an outer composite provider (e.g.
-   * {@link ExtendedProvider}) to supply a wider view of available bindings without exposing that
-   * concern on the {@link Provider} interface.
+   * {@code dependencySource}. This allows an outer composite provider (e.g. via
+   * {@link Providers#extend(Provider, Provider)}) to supply a wider view of available bindings
+   * without exposing that concern on the {@link Provider} interface.
    */
   @Override
-  public <T> T provide(final Class<T> type, final Provider provider) {
-    final Optional<Strategy<T>> searchResult = module.strategyFor(type);
+  public <T> T provide(final Class<T> type, final Provider dependencySource) {
+    final Optional<Binding<T>> searchResult = module.bindingFor(type);
 
     if (searchResult.isEmpty()) {
       if (Provider.class.equals(type)) {
@@ -37,9 +38,9 @@ public class RecursiveModuleProvider implements Provider {
       throw new NoStrategyFoundException(type);
     }
 
-    final Strategy<T> strategy = searchResult.get();
+    final Strategy<? extends T> strategy = searchResult.get().strategy;
 
-    return strategy.execute(new DelegatingFetcher<>(type, provider));
+    return strategy.execute(new DelegatingFetcher<>(type, dependencySource));
   }
 
   private class DelegatingFetcher<T> implements Fetcher {
