@@ -33,12 +33,6 @@ class ExtendedProviderTest {
   }
 
   @Test
-  void extendedBy_matchesProvidersExtend() {
-    final Provider provider = constant("base").extendedBy(constant("extension"));
-    assertEquals("extension", provider.provide(String.class));
-  }
-
-  @Test
   void extend_dependenciesSeeComposite() {
     // Extension owns String (needs Integer); base owns Integer. Single-arg provide must still
     // resolve Integer through the composite (package-private contextual SPI).

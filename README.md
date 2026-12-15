@@ -83,7 +83,6 @@ Compose providers the same way (extension wins). Dependency lookups from strateg
 
 ```java
 Provider app = Providers.extend(base, overrides);
-// or: Provider app = base.extendedBy(overrides);
 ```
 
 ## License
