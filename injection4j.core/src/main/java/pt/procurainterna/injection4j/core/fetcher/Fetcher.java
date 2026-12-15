@@ -1,4 +1,4 @@
-package pt.procurainterna.injection4j.fetcher;
+package pt.procurainterna.injection4j.core.fetcher;
 
 public interface Fetcher {
 

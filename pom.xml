@@ -7,7 +7,7 @@
     <groupId>pt.procurainterna</groupId>
     <artifactId>injection4j</artifactId>
     <packaging>pom</packaging>
-    <version>1.0.0</version>
+    <version>1.1.0-SNAPSHOT</version>
 
     <name>Injection4j</name>
     <description>
@@ -78,6 +78,7 @@
                 <inherited>false</inherited>
                 <configuration>
                     <publishingServerId>maven-central</publishingServerId>
+                    <ignorePublishedComponents>true</ignorePublishedComponents>
                 </configuration>
             </plugin>
 

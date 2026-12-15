@@ -1,4 +1,4 @@
-package pt.procurainterna.injection4j.invocation;
+package pt.procurainterna.injection4j.core.invocation;
 
 @FunctionalInterface
 public interface ThreeArgumentsInvocation<T, A, B, C> {

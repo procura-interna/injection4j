@@ -1,4 +1,4 @@
-package pt.procurainterna.injection4j.invocation;
+package pt.procurainterna.injection4j.core.invocation;
 
 public interface VarargsInvocation<T, A> {
 
