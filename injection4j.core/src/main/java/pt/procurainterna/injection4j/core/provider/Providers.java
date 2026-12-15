@@ -11,7 +11,6 @@ public final class Providers {
 
   /**
    * Extension wins; on {@link NoStrategyFoundException} falls back to {@code base}.
-   * Preserves {@link ExtendedProvider} dependency-source wrapping semantics.
    */
   public static Provider extend(final Provider base, final Provider extension) {
     return new ExtendedProvider(base, extension);

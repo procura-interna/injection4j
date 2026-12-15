@@ -1,6 +1,6 @@
 package pt.procurainterna.injection4j.core.provider;
 
-class ExtendedProvider implements ContextualProvider {
+class ExtendedProvider implements Provider {
 
   private final Provider provider;
   private final Provider extension;
@@ -12,16 +12,10 @@ class ExtendedProvider implements ContextualProvider {
 
   @Override
   public <T> T provide(final Class<T> type) {
-    return provide(type, this);
-  }
-
-  @Override
-  public <T> T provide(final Class<T> type, final Provider dependencySource) {
     try {
-      return ContextualProviders.provide(extension, type, new ExtendedProvider(this, dependencySource));
-
+      return extension.provide(type);
     } catch (final NoStrategyFoundException e) {
-      return ContextualProviders.provide(provider, type, new ExtendedProvider(this, dependencySource));
+      return provider.provide(type);
     }
   }
 

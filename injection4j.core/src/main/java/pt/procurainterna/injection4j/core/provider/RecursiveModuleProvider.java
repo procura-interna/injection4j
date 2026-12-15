@@ -7,7 +7,7 @@ import pt.procurainterna.injection4j.core.fetcher.Fetcher;
 import pt.procurainterna.injection4j.core.module.Module;
 import pt.procurainterna.injection4j.core.strategy.Strategy;
 
-class RecursiveModuleProvider implements ContextualProvider {
+class RecursiveModuleProvider implements Provider {
 
   private final Module module;
 
@@ -17,16 +17,6 @@ class RecursiveModuleProvider implements ContextualProvider {
 
   @Override
   public <T> T provide(final Class<T> type) {
-    return provide(type, this);
-  }
-
-  /**
-   * Resolves {@code type} using this provider's module, but routes dependency lookups through
-   * {@code dependencySource} so an outer composite (via {@link Providers#extend}) can supply a
-   * wider binding view without exposing that on {@link Provider}.
-   */
-  @Override
-  public <T> T provide(final Class<T> type, final Provider dependencySource) {
     final Optional<Binding<T>> searchResult = module.bindingFor(type);
 
     if (searchResult.isEmpty()) {
@@ -39,38 +29,24 @@ class RecursiveModuleProvider implements ContextualProvider {
 
     final Strategy<? extends T> strategy = searchResult.get().strategy;
 
-    return strategy.execute(new DelegatingFetcher<>(type, dependencySource));
+    return strategy.execute(new DelegatingFetcher<>(type));
   }
 
   private class DelegatingFetcher<T> implements Fetcher {
 
     private final Class<T> type;
-    private final Provider dependencySource;
 
-    private DelegatingFetcher(final Class<T> type, final Provider dependencySource) {
+    private DelegatingFetcher(final Class<T> type) {
       this.type = type;
-      this.dependencySource = dependencySource;
     }
 
     @Override
     public <D> D fetch(final Class<D> dependencyType) {
       try {
-        return dependencySource.provide(dependencyType);
+        return RecursiveModuleProvider.this.provide(dependencyType);
 
       } catch (final NoStrategyFoundException e) {
-        if (RecursiveModuleProvider.this == dependencySource) {
-          throw new UnresolvedDependencyException(type, dependencyType, e);
-        }
-
-        try {
-          return RecursiveModuleProvider.this.provide(dependencyType);
-
-        } catch (NoStrategyFoundException e2) {
-          final UnresolvedDependencyException ex =
-              new UnresolvedDependencyException(type, dependencyType, e2);
-          ex.addSuppressed(e);
-          throw ex;
-        }
+        throw new UnresolvedDependencyException(type, dependencyType, e);
       }
     }
   }

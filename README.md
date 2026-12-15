@@ -79,7 +79,7 @@ Provider provider = Providers.from(module);
 MyService service = provider.provide(MyService.class);
 ```
 
-Compose providers the same way (extension wins). Dependency lookups from strategies go through the composite automatically — callers only use single-arg `provide(Class)`:
+Compose providers the same way (extension wins):
 
 ```java
 Provider app = Providers.extend(base, overrides);
