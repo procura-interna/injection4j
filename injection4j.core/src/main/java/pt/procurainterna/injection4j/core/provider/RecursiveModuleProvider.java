@@ -29,14 +29,14 @@ class RecursiveModuleProvider implements Provider {
 
     final Strategy<? extends T> strategy = searchResult.get().strategy;
 
-    return strategy.execute(new DelegatingFetcher<>(type));
+    return strategy.execute(new DependencyFetcher<>(type));
   }
 
-  private class DelegatingFetcher<T> implements Fetcher {
+  private class DependencyFetcher<T> implements Fetcher {
 
     private final Class<T> type;
 
-    private DelegatingFetcher(final Class<T> type) {
+    private DependencyFetcher(final Class<T> type) {
       this.type = type;
     }
 
